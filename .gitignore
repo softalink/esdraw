@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output / generated bundles
+dist/
+dev/vendor/
+public/
+
+# Test / coverage artifacts
+coverage/
+test-results/
+playwright-report/
+.playwright-mcp/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local env
+.env
+.env.*
+
+# Editor / OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# AI assistant instructions & artifacts (not part of the product)
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/

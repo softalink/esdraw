@@ -1,0 +1,41 @@
+# EsDraw Release — Copyright (c) 2026 Softalink LLC — MIT
+# Cut a release by pushing a version tag:  git tag v0.1.0 && git push origin v0.1.0
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # required to create the GitHub Release
+
+jobs:
+  release:
+    name: Build & publish release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Unit tests
+        run: npm test
+      - name: Build plugin
+        run: npm run build
+      - name: Package release bundle
+        run: |
+          mkdir -p "release/esdraw-isometric"
+          cp dist/esdraw-isometric.js release/esdraw-isometric/
+          cp README.md LICENSE release/esdraw-isometric/
+          (cd release && zip -r "../esdraw-isometric-${GITHUB_REF_NAME}.zip" esdraw-isometric)
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/esdraw-isometric.js \
+            "esdraw-isometric-${GITHUB_REF_NAME}.zip" \
+            --title "EsDraw ${GITHUB_REF_NAME}" \
+            --generate-notes

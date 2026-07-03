@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Softalink LLC — SPDX-License-Identifier: MIT -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="../docs/logo-mark.svg" />
+    <link rel="icon" type="image/x-icon" href="../docs/favicon.ico" />
+    <link rel="apple-touch-icon" href="../docs/logo/apple-touch-icon.png" />
+    <link rel="manifest" href="../docs/site.webmanifest" />
+    <meta name="theme-color" content="#7c3aed" />
+    <title>EsDraw — 2.5D Isometric Shear (mxGraph playground · internal)</title>
+    <style>
+      :root {
+        --bg: #0f1115;
+        --panel: #171a21;
+        --ink: #e7e9ee;
+        --muted: #9aa1b2;
+        --accent: #5aa9ff;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+      header {
+        padding: 14px 20px;
+        background: var(--panel);
+        border-bottom: 1px solid #262a34;
+      }
+      header h1 { margin: 0 0 2px; font-size: 16px; letter-spacing: 0.2px; }
+      header p { margin: 0; color: var(--muted); }
+      header code {
+        color: var(--accent);
+        background: #0d0f14;
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      #graph {
+        position: relative;
+        overflow: hidden;
+        background:
+          linear-gradient(#1b1f28 1px, transparent 1px) 0 0 / 20px 20px,
+          linear-gradient(90deg, #1b1f28 1px, transparent 1px) 0 0 / 20px 20px,
+          #12151c;
+        cursor: default;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>2.5D Isometric Shear — mxGraph playground</h1>
+      <p style="opacity: 0.7; font-size: 0.9em;">
+        Internal R&amp;D / testing harness — not the product. To try EsDraw for
+        real, use the
+        <a href="https://softalink.github.io/esdraw/">live draw.io demo</a>.
+      </p>
+      <p>
+        Right-click a shape and choose <strong>Shear Left / Right / Clockwise /
+        Counterclockwise</strong> (or <strong>No Shear</strong> to reset). Each is
+        an absolute isometric state at <code>26.565°</code>, matching
+        <a href="https://icograms.com/designer">icograms</a>. Sheared shapes move
+        in normal <code>x/y</code>, just like in icograms.
+      </p>
+    </header>
+    <div id="graph"></div>
+    <script src="vendor/demo.js"></script>
+  </body>
+</html>

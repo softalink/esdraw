@@ -1,0 +1,33 @@
+{
+  "name": "esdraw-isometric",
+  "version": "0.1.0",
+  "description": "EsDraw — a draw.io / diagrams.net plugin that turns any cell into a 2.5D isometric shape with one right-click, faithfully matching icograms Designer.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Softalink LLC <info@softalink.com>",
+  "contributors": [
+    "softalink",
+    "Claude"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "build": "node scripts/build.js",
+    "dev": "node scripts/serve-dev.js",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "esbuild": "^0.24.0",
+    "mxgraph": "4.2.2"
+  },
+  "keywords": [
+    "drawio",
+    "diagrams.net",
+    "mxgraph",
+    "isometric",
+    "2.5d",
+    "shear",
+    "plugin"
+  ]
+}

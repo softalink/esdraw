@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EsDraw logo, dark-theme variant (light rim). Used by the README <picture>
+     for guaranteed adaptation on GitHub; docs/logo.svg self-adapts elsewhere.
+     Copyright (c) 2026 Softalink LLC — SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="EsDraw logo">
+  <defs>
+    <linearGradient id="edd-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="edd-left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="edd-right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b21b6"/><stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" fill="none">
+    <line x1="128" y1="18" x2="128" y2="238" stroke="#06b6d4" stroke-width="3" opacity="0.9"/>
+    <line x1="30" y1="79" x2="226" y2="177" stroke="#d946ef" stroke-width="3" opacity="0.85"/>
+    <line x1="30" y1="177" x2="226" y2="79" stroke="#d946ef" stroke-width="3" opacity="0.85"/>
+  </g>
+  <g stroke="#d6c8ff" stroke-width="2.5" stroke-linejoin="round">
+    <polygon points="198,93 128,128 128,198 198,163" fill="url(#edd-right)"/>
+    <polygon points="58,93 128,128 128,198 58,163" fill="url(#edd-left)"/>
+    <polygon points="128,58 198,93 128,128 58,93" fill="url(#edd-top)"/>
+  </g>
+</svg>

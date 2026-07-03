@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EsDraw icon (simplified, no crosshair) — for favicons and small sizes.
+     Copyright (c) 2026 Softalink LLC — SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="EsDraw icon">
+  <defs>
+    <linearGradient id="edm-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="edm-left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="edm-right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b21b6"/><stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+    <style>
+      .edm-edge { stroke: #3b0f78; }
+      @media (prefers-color-scheme: dark) {
+        .edm-edge { stroke: #d6c8ff; }
+      }
+    </style>
+  </defs>
+  <g class="edm-edge" stroke-width="2.8" stroke-linejoin="round" transform="translate(128 128) scale(1.15) translate(-128 -128)">
+    <polygon points="198,93 128,128 128,198 198,163" fill="url(#edm-right)"/>
+    <polygon points="58,93 128,128 128,198 58,163" fill="url(#edm-left)"/>
+    <polygon points="128,58 198,93 128,128 58,93" fill="url(#edm-top)"/>
+  </g>
+</svg>

@@ -1,0 +1,86 @@
+# EsDraw Pages — Copyright (c) 2026 Softalink LLC — MIT
+# Deploys a live, self-hosted draw.io with the EsDraw plugin loaded and a sample
+# isometric diagram open, behind a small branded landing page.
+# One-time setup: repo Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Deploy demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment; don't cancel an in-progress production deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # draw.io webapp version the plugin is verified against.
+  DRAWIO_VERSION: v30.2.7
+
+jobs:
+  build:
+    name: Build demo site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build the EsDraw plugin
+        run: npm run build
+
+      - name: Fetch the draw.io webapp (${{ env.DRAWIO_VERSION }})
+        run: |
+          # Blobless sparse clone: download only src/main/webapp at the pinned tag.
+          git clone --depth 1 --filter=blob:none --sparse \
+            --branch "$DRAWIO_VERSION" https://github.com/jgraph/drawio.git drawio-src
+          git -C drawio-src sparse-checkout set src/main/webapp
+          test -f drawio-src/src/main/webapp/js/app.min.js  # sanity: prebuilt app present
+
+      - name: Assemble static site
+        run: |
+          rm -rf public
+          mkdir -p public
+
+          # 1) draw.io webapp under /app
+          cp -r drawio-src/src/main/webapp public/app
+
+          # 2) drop in the EsDraw plugin + register it (no third-party-plugin prompt)
+          cp dist/esdraw-isometric.js public/app/plugins/esdraw-isometric.js
+          cat demo/preconfig-esdraw.js  >> public/app/js/PreConfig.js
+          cat demo/postconfig-esdraw.js >> public/app/js/PostConfig.js
+
+          # 3) the sample isometric diagram the landing page opens via ?url=
+          cp demo/sample-diagram.xml public/app/sample-diagram.xml
+
+          # 4) branded landing page at the site root + its icons
+          cp demo/index.html      public/index.html
+          cp docs/logo-mark.svg   public/logo-mark.svg
+          cp docs/favicon.ico     public/favicon.ico
+
+          touch public/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    name: Deploy to Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

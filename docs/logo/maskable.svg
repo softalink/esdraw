@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EsDraw maskable app icon (full-bleed background, logo within the 80% safe zone).
+     Copyright (c) 2026 Softalink LLC — SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="EsDraw">
+  <defs>
+    <radialGradient id="mk-bg" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#3b1f7a"/><stop offset="1" stop-color="#180d38"/>
+    </radialGradient>
+    <linearGradient id="mk-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="mk-left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="mk-right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b21b6"/><stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- full-bleed background (the OS applies the mask shape) -->
+  <rect width="512" height="512" fill="url(#mk-bg)"/>
+
+  <!-- crosshair align lines, kept inside the safe zone -->
+  <g stroke-linecap="round" fill="none">
+    <line x1="256" y1="78" x2="256" y2="434" stroke="#22d3ee" stroke-width="5" opacity="0.9"/>
+    <line x1="100" y1="178" x2="412" y2="334" stroke="#e879f9" stroke-width="5" opacity="0.85"/>
+    <line x1="100" y1="334" x2="412" y2="178" stroke="#e879f9" stroke-width="5" opacity="0.85"/>
+  </g>
+
+  <!-- isometric cube, centered and scaled to sit within the safe circle -->
+  <g transform="translate(256 256) scale(1.85) translate(-128 -128)"
+     stroke="#2a0a57" stroke-width="2.5" stroke-linejoin="round">
+    <polygon points="198,93 128,128 128,198 198,163" fill="url(#mk-right)"/>
+    <polygon points="58,93 128,128 128,198 58,163" fill="url(#mk-left)"/>
+    <polygon points="128,58 198,93 128,128 58,93" fill="url(#mk-top)"/>
+  </g>
+</svg>

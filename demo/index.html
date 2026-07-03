@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EsDraw — Live Isometric Demo</title>
+  <meta name="description" content="Live draw.io with the EsDraw 2.5D isometric plugin loaded and a sample isometric diagram." />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="logo-mark.svg" />
+  <style>
+    :root {
+      --bg: #f6f4fb; --panel: #ffffff; --ink: #221436; --muted: #6b6580;
+      --brand: #7c3aed; --brand-2: #a78bfa; --edge: #e6def7; --ring: rgba(124,58,237,.28);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0e0a18; --panel: #171326; --ink: #ece7f7; --muted: #a79fc0;
+        --brand: #a78bfa; --brand-2: #c4b5fd; --edge: #2a2340; --ring: rgba(167,139,250,.30); }
+    }
+    :root[data-theme="light"] { --bg: #f6f4fb; --panel:#fff; --ink:#221436; --muted:#6b6580; --brand:#7c3aed; --brand-2:#a78bfa; --edge:#e6def7; --ring: rgba(124,58,237,.28); }
+    :root[data-theme="dark"]  { --bg:#0e0a18; --panel:#171326; --ink:#ece7f7; --muted:#a79fc0; --brand:#a78bfa; --brand-2:#c4b5fd; --edge:#2a2340; --ring: rgba(167,139,250,.30); }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+      display: grid; place-items: center; padding: 24px;
+      background-image:
+        radial-gradient(60% 55% at 82% 12%, color-mix(in oklab, var(--brand) 16%, transparent), transparent 70%),
+        radial-gradient(55% 50% at 12% 92%, color-mix(in oklab, var(--brand-2) 14%, transparent), transparent 72%);
+    }
+    .card {
+      width: min(560px, 100%); background: var(--panel);
+      border: 1px solid var(--edge); border-radius: 20px; padding: clamp(28px, 5vw, 44px);
+      box-shadow: 0 24px 60px -28px var(--ring), 0 2px 8px -4px rgba(0,0,0,.15);
+      text-align: center;
+    }
+    .mark { width: 108px; height: 108px; margin: 0 auto 18px; display: block; }
+    h1 { margin: 0 0 6px; font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.6rem); letter-spacing: -0.02em; }
+    h1 .es { color: var(--brand); } h1 .draw { color: var(--brand-2); }
+    .tag { margin: 0 0 22px; color: var(--muted); font-size: 1.02rem; line-height: 1.5; }
+    .launch {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      background: linear-gradient(180deg, var(--brand), color-mix(in oklab, var(--brand) 78%, #000 22%));
+      color: #fff; font-weight: 650; font-size: 1.05rem;
+      padding: 13px 26px; border-radius: 12px; border: 0;
+      box-shadow: 0 10px 22px -10px var(--ring); transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .launch:hover { transform: translateY(-1px); box-shadow: 0 16px 30px -12px var(--ring); }
+    .launch:active { transform: translateY(0); }
+    .launch .arrow { transition: transform .12s ease; } .launch:hover .arrow { transform: translateX(3px); }
+    .status { margin-top: 18px; color: var(--muted); font-size: .92rem; min-height: 1.3em; }
+    .spin { display: inline-block; width: 13px; height: 13px; margin-right: 7px; vertical-align: -1px;
+      border: 2px solid color-mix(in oklab, var(--muted) 45%, transparent); border-top-color: var(--brand);
+      border-radius: 50%; animation: sp .7s linear infinite; }
+    @keyframes sp { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spin { animation: none; } .launch { transition: none; } }
+    .hint { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--edge);
+      color: var(--muted); font-size: .88rem; line-height: 1.6; text-align: left; }
+    .hint b { color: var(--ink); } .hint code { background: color-mix(in oklab, var(--brand) 12%, transparent);
+      color: var(--brand); padding: 1px 6px; border-radius: 6px; font-size: .85em; }
+    a.repo { color: var(--brand); text-decoration: none; } a.repo:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <svg class="mark" viewBox="0 0 256 256" role="img" aria-label="EsDraw logo">
+      <defs>
+        <linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+        <linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+        <linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b21b6"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+      </defs>
+      <g stroke-linecap="round" fill="none" opacity="0.9">
+        <line x1="128" y1="20" x2="128" y2="236" stroke="#06b6d4" stroke-width="3"/>
+        <line x1="32" y1="80" x2="224" y2="176" stroke="#d946ef" stroke-width="3"/>
+        <line x1="32" y1="176" x2="224" y2="80" stroke="#d946ef" stroke-width="3"/>
+      </g>
+      <g stroke="#d6c8ff" stroke-width="2.5" stroke-linejoin="round">
+        <polygon points="198,93 128,128 128,198 198,163" fill="url(#r)"/>
+        <polygon points="58,93 128,128 128,198 58,163" fill="url(#l)"/>
+        <polygon points="128,58 198,93 128,128 58,93" fill="url(#t)"/>
+      </g>
+    </svg>
+    <h1><span class="es">Es</span><span class="draw">Draw</span></h1>
+    <p class="tag">A live draw.io with the 2.5D isometric plugin loaded, opening a sample isometric diagram.</p>
+    <a class="launch" id="launch" href="app/"><span>Launch the live editor</span><span class="arrow">→</span></a>
+    <p class="status" id="status"><span class="spin"></span>Starting the editor…</p>
+    <div class="hint">
+      Inside the editor: <b>right-click any shape</b> → <b>Shear Left / Right / Clockwise / Counterclockwise</b>.
+      Drag a new shape from the left palette and shear it too; pick <code>No Shear</code> to flatten.
+      &nbsp;·&nbsp; <a class="repo" href="https://github.com/softalink/esdraw">Source on GitHub</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var base = new URL('app/', window.location.href);
+      var sample = new URL('sample-diagram.xml', base).href;
+      var target = base.href + '?p=esdraw&title=' + encodeURIComponent('EsDraw Isometric Demo')
+                 + '&url=' + encodeURIComponent(sample);
+      document.getElementById('launch').setAttribute('href', target);
+      // Give the branded splash a beat, then hand off to the live editor.
+      var go = function () { window.location.replace(target); };
+      var t = window.setTimeout(go, 900);
+      // If the user clicks first, go immediately.
+      document.getElementById('launch').addEventListener('click', function (e) {
+        e.preventDefault(); window.clearTimeout(t); go();
+      });
+    })();
+  </script>
+</body>
+</html>
